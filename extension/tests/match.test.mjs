@@ -71,3 +71,13 @@ test('ties sort by shared word count, then most recent visit',()=>{
  ];
  assert.deepEqual(findMatches(post,history,{minShared:3}).map(m=>m.url),['https://example.com/most','https://example.com/new','https://example.com/old']);
 });
+test('history from the website being browsed is skipped, except a visit to the post itself',()=>{
+ const history=[
+  entry('https://www.reddit.com/r/technology/comments/zzz999/x/','AI routine programming tasks'),
+  entry('https://old.reddit.com/r/technology/comments/abc123/','Totally different title'),
+  entry('https://www.youtube.com/watch?v=1','AI routine programming tasks explained'),
+ ];
+ const found=findMatches(post,history,{minShared:3,excludeSite:'https://old.reddit.com/r/technology/'});
+ assert.deepEqual(found.map(m=>m.url),['https://old.reddit.com/r/technology/comments/abc123/','https://www.youtube.com/watch?v=1']);
+ assert.equal(findMatches(post,history,{minShared:3}).length,3);
+});

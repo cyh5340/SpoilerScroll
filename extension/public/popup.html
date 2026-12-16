@@ -5,6 +5,14 @@
 <section class="stats" aria-label="Activity"><div><strong id="shown">0</strong><span>notices shown</span></div><div><strong id="skipped">0</strong><span>skipped</span></div><div><strong id="continued">0</strong><span>read anyway</span></div></section>
 <section class="matching" aria-label="Matching"><label>Look back <select id="range"><option value="1">1 day</option><option value="7">7 days</option><option value="30">30 days</option></select></label>
 <label>Shared words <span class="sub">(text words count ½)</span> <select id="words"><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option><option value="5">5+</option><option value="6">6+</option><option value="8">8+</option><option value="10">10+</option></select></label></section>
+<section class="meaning" aria-labelledby="meaning-title"><h2 id="meaning-title">Match by meaning</h2>
+<p class="hint">Also catches the same story in different words. Choose the languages you read: a small model is downloaded once and runs on this computer. Titles never leave this browser.</p>
+<fieldset id="languages"><legend>Languages you read</legend></fieldset>
+<p id="model-size" class="hint"></p>
+<button id="apply-languages" class="secondary" hidden></button>
+<label id="sensitivity-label" hidden>Sensitivity <select id="sensitivity"><option value="loose">Loose: more matches</option><option value="balanced">Balanced</option><option value="strict">Strict: fewer matches</option></select></label>
+<p id="semantic-status" role="status" aria-live="polite"></p>
+<button id="remove-model" class="text-button" hidden>Turn off and delete the model</button></section>
 <button id="pause" class="secondary" disabled>Pause</button>
 <p id="status" role="status" aria-live="polite">Loading…</p>
 <p id="tab-status" role="status">Checking this tab…</p>

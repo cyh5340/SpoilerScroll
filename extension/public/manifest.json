@@ -7,7 +7,8 @@
   "permissions": [
     "storage",
     "scripting",
-    "activeTab"
+    "activeTab",
+    "offscreen"
   ],
   "optional_permissions": [
     "history"
@@ -25,7 +26,7 @@
   },
   "incognito": "not_allowed",
   "content_security_policy": {
-    "extension_pages": "script-src 'self'; object-src 'none'"
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'none'"
   },
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsR8kuVSAZOzEWqgtiYchLVMPn1hVeZOsrJ+aZ7qPOghdaaX3LPp86sMseVte3+vp/DhDkEiVB7hlNgsfY+7JXgcNvagZp01JVOls07jFM6qn5lKT9SCf+On1w21P9HsKRsfWvml5D0QXuhavFmNn9V17cpiuq+EHQ+fn4BeZZdyeQBxLtZA6RxKyFuVDL8OXZFujKNB6lRXYAuMGaPx5tZppkbaSsl8+VLa0PLsbO2++s2oDYMioz+Rbg6xQvD1dmQijTuBGDHO7IMmyluyvH6ej4+Lr5Myvlnh594ygwNfjIyVfiVfOmaNCHVICrzlL5mwo+QB7ci3+9ePx7UnR/wIDAQAB"
 }

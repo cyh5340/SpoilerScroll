@@ -34,7 +34,8 @@ export function showOverlay(candidate:Candidate,matches:HistoryMatch[],total:num
     if(match.samePost){const tag=document.createElement('span');tag.className='same';tag.textContent='this post';li.append(tag);}
     const meta=document.createElement('span');meta.className='meta';
     const shared=[match.titleShared.length?`${match.titleShared.join(', ')} (title)`:'',match.textShared.length?`${match.textShared.join(', ')} (text)`:''].filter(Boolean).join(' · ');
-    meta.textContent=`${match.url} · ${ago(match.lastVisitTime)}${shared?` · shared: ${shared}`:''}`;
+    const meaning=match.similarity!==undefined?` · ${Math.round(match.similarity*100)}% similar in meaning`:'';
+    meta.textContent=`${match.url} · ${ago(match.lastVisitTime)}${shared?` · shared: ${shared}`:''}${meaning}`;
     li.append(meta);dialog.querySelector('ul')!.append(li);
   }
   if(total>matches.length){const more=document.createElement('li');more.className='meta';more.textContent=`…and ${total-matches.length} more with lower scores.`;dialog.querySelector('ul')!.append(more);}
